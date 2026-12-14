@@ -3,8 +3,8 @@
 
 */
 
-// ---------------- SENSORS: polarity settings (save, LEARN, INVERT) + sensorsBegin() start-up ----------------
-// ======================= SETUP COMMANDS ===========================
+// SENSORS: polarity settings (save, LEARN, INVERT) + sensorsBegin() start-up
+// SETUP COMMANDS
 void saveSensorPolarity() {
   prefs.putBool("cocAH", coconutActiveHigh);
   prefs.putBool("vibAH", vibActiveHigh);
@@ -86,7 +86,7 @@ void sensorsBegin() {
   lastRpmEdges = 0;
 }
 
-// ---------------- ACTUATORS: door stepper motion (stepperService) ----------------
+// ACTUATORS: door stepper motion (stepperService)
 void stepperService() {
   if (doorPos == doorTarget && !stepHigh) return;
   unsigned long now = micros();
@@ -104,7 +104,7 @@ void stepperService() {
   }
 }
 
-// ---------------- MACHINE: startMachine ----------------
+// MACHINE: startMachine
 String startMachine() {
   if (running)            return "Already running";
   if (faultText.length()) return "Clear fault first (CLEAR)";
@@ -131,7 +131,7 @@ String startMachine() {
   return "OK";
 }
 
-// ---------------- UI: JSON dashboard, ACK/ERR replies, setup() and loop() ----------------
+// UI: JSON dashboard, ACK/ERR replies, setup() and loop()
 void printStatusJson() {
   Serial.print("{");
   jsonFloat("upper_g", deadband(upperG)); Serial.print(",");
