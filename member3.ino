@@ -1,12 +1,6 @@
 /*
   ============================  MEMBER 3  ============================
-  Your share of every area:
-   - SENSORS   : polarity settings (save, LEARN, INVERT) + sensorsBegin() start-up
-   - ACTUATORS : door stepper motion (stepperService)
-   - MACHINE   : startMachine
-   - UI        : JSON dashboard, ACK/ERR replies, setup() and loop()
-  Arduino joins member1 -> member2 -> member3 -> member4 in this order.
-  ====================================================================
+
 */
 
 // ---------------- SENSORS: polarity settings (save, LEARN, INVERT) + sensorsBegin() start-up ----------------
