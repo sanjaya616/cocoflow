@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "machines": {
+      "$machineId": {
+        ".read": "auth != null",
+        "telemetry": {
+          ".write": "auth != null"
+        },
+        "commands": {
+          "$commandId": {
+            ".write": "auth != null",
+            ".validate": "newData.hasChildren(['command', 'status', 'createdAt', 'expiresAt']) && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'sent' || newData.child('status').val() === 'expired' || newData.child('status').val() === 'blocked')"
+          }
+        }
+      }
+    }
+  }
+}

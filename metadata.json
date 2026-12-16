@@ -1,0 +1,8 @@
+{
+  "name": "Remix COCOFLOW — Smart Coconut Milk Extraction System",
+  "description": "Commercial IoT control, real-time telemetry, safety interlock monitoring, and AI recipe portion estimation platform for automated coconut milk extraction and dispensing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

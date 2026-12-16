@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #F5F7F6;
+    --bg-surface: #FFFFFF;
+    --bg-recessed: #EEF2EF;
+    --bg-sidebar: #102D27;
+    --bg-sidebar-elevated: #183F35;
+    --bg-mint: #DDEBE1;
+    --text-primary: #102D27;
+    --text-secondary: #183F35;
+    --text-muted: #6C7772;
+    --accent-teal: #4E9B85;
+    --accent-fresh: #5BB344;
+    --accent-sage: #A8BFA8;
+    --border-hairline: rgba(16, 45, 39, 0.08);
+  }
+
+  .dark {
+    --bg-canvas: #0B1915;
+    --bg-surface: #11241E;
+    --bg-recessed: #0E1F1A;
+    --bg-sidebar: #081411;
+    --bg-sidebar-elevated: #122B24;
+    --bg-mint: #183F35;
+    --text-primary: #F2F5F3;
+    --text-secondary: #DDEBE1;
+    --text-muted: #93A69D;
+    --accent-teal: #5CB89E;
+    --accent-fresh: #6FD158;
+    --accent-sage: #8BA88B;
+    --border-hairline: rgba(221, 235, 225, 0.1);
+  }
+
+  html, body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono, .tabular-nums {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Crisp white card elevation */
+.cf-card {
+  background-color: var(--bg-surface);
+  border-radius: 24px;
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 10px 32px -12px rgba(16, 45, 39, 0.08);
+}
+
+.dark .cf-card {
+  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.42);
+}
+
+.cf-inset {
+  background-color: var(--bg-recessed);
+  border-radius: 18px;
+}
+
+/* Luminous Frosted-Glass Botanical Hero matching crisp white-mist aesthetic */
+.cf-hero-glass {
+  background:
+    radial-gradient(circle at 22% 52%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.72) 48%, rgba(236, 245, 239, 0.65) 100%),
+    radial-gradient(circle at 82% 24%, rgba(91, 179, 68, 0.1) 0%, rgba(91, 179, 68, 0) 48%),
+    linear-gradient(135deg, #FFFFFF 0%, #F7FAF8 55%, #EFF5F1 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 24px 60px -22px rgba(16, 45, 39, 0.13);
+  backdrop-filter: blur(18px);
+}
+
+.dark .cf-hero-glass {
+  background:
+    radial-gradient(circle at 22% 52%, rgba(24, 63, 53, 0.85) 0%, rgba(17, 36, 30, 0.9) 60%),
+    radial-gradient(circle at 82% 24%, rgba(92, 184, 158, 0.14) 0%, rgba(92, 184, 158, 0) 48%),
+    linear-gradient(135deg, #10241E 0%, #142D25 60%, #18362D 100%);
+  border: 1px solid rgba(221, 235, 225, 0.12);
+  box-shadow: 0 24px 54px -18px rgba(0, 0, 0, 0.52);
+}
+
+/* Smooth subtle scrollbar for dense engineering tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(119, 130, 124, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(119, 130, 124, 0.5);
+}
